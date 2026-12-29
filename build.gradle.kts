@@ -1,8 +1,8 @@
 @file:Suppress("UnstableApiUsage")
 
 plugins {
-  id("uk.gov.justice.hmpps.gradle-spring-boot") version "11.1.5"
-  kotlin("plugin.spring") version "2.4.21"
+  id("uk.gov.justice.hmpps.gradle-spring-boot") version "11.1.7"
+  kotlin("plugin.spring") version "2.5.0"
 }
 
 configurations {
@@ -29,11 +29,11 @@ dependencies {
   implementation("org.springframework.boot:spring-boot-starter-webclient")
   implementation("org.springframework.boot:spring-boot-starter-webflux")
 
-  implementation("uk.gov.justice.service.hmpps:hmpps-sqs-spring-boot-starter:7.6.0")
+  implementation("uk.gov.justice.service.hmpps:hmpps-sqs-spring-boot-starter:7.7.0")
   // Needs to match this version https://github.com/microsoft/ApplicationInsights-Java/blob/<version>/dependencyManagement/build.gradle.kts#L16
   // where <version> is the version of application insights pulled in by hmpps-gradle-spring-boot
   // at https://github.com/ministryofjustice/hmpps-gradle-spring-boot/blob/main/src/main/kotlin/uk/gov/justice/digital/hmpps/gradle/configmanagers/AppInsightsConfigManager.kt#L7
-  implementation("io.opentelemetry.instrumentation:opentelemetry-instrumentation-annotations:2.31.1")
+  implementation("io.opentelemetry.instrumentation:opentelemetry-instrumentation-annotations:2.34.0")
 
   implementation("org.apache.commons:commons-text:1.15.0")
   implementation("com.google.code.gson:gson:2.15.0")
@@ -47,11 +47,11 @@ dependencies {
   testImplementation("org.springframework.boot:spring-boot-starter-webclient-test")
   testImplementation("org.springframework.boot:spring-boot-starter-webflux-test")
   testImplementation("org.springframework.security:spring-security-test")
-  testImplementation("org.wiremock:wiremock-standalone:3.13.2")
-  testImplementation("org.awaitility:awaitility:4.4.0")
-  testImplementation("org.awaitility:awaitility-kotlin:4.4.0")
+  testImplementation("org.wiremock:wiremock-standalone:3.13.3")
+  testImplementation("org.awaitility:awaitility:4.4.1")
+  testImplementation("org.awaitility:awaitility-kotlin:4.4.1")
   testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-reactive")
-  testImplementation("io.opentelemetry:opentelemetry-sdk-testing:1.65.0")
+  testImplementation("io.opentelemetry:opentelemetry-sdk-testing:1.68.0")
 }
 
 kotlin {
